@@ -1,0 +1,186 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Enable load balancing and Modbus TCP in the wallbox menu first.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "comm_timeout": "Communication timeout"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the wallbox. Use a static or reserved address.",
+          "port": "Modbus TCP port, normally 502.",
+          "comm_timeout": "Saved in the wallbox. After this time without communication it switches to its fallback current. Must be longer than the polling interval. Leave empty to keep the current value."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the wallbox. Use a static or reserved address.",
+          "port": "Modbus TCP port, normally 502."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read from the wallbox. Check the address, that Modbus TCP is enabled, and that no other Modbus client is connected.",
+      "rejected": "The wallbox rejected the request. Leave the communication timeout empty to continue without changing it."
+    },
+    "abort": {
+      "already_configured": "This wallbox is already configured.",
+      "reconfigure_successful": "The address was updated.",
+      "wrong_device": "A different wallbox answered at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval",
+          "phase_power_x10": "Multiply power per phase by 10"
+        },
+        "data_description": {
+          "scan_interval": "Keep this shorter than the communication timeout set in the wallbox.",
+          "phase_power_x10": "Turn this off if the sum of the three phases is ten times the total power."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cable": {
+        "name": "Cable"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Start charging"
+      },
+      "stop_charging": {
+        "name": "Stop charging"
+      }
+    },
+    "number": {
+      "current_limit": {
+        "name": "Charging current limit"
+      },
+      "fallback_current": {
+        "name": "Fallback current"
+      },
+      "comm_timeout": {
+        "name": "Communication timeout"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "plug_and_charge": "Plug & charge",
+          "command": "On command / RFID"
+        }
+      },
+      "phases": {
+        "name": "Charging phases",
+        "state": {
+          "one_phase": "1 phase",
+          "three_phases": "3 phases"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "connected": "Connected",
+          "starting": "Starting",
+          "charging": "Charging",
+          "start_failed": "Start failed",
+          "charging_end": "Charging ended",
+          "system_fail": "System fault",
+          "scheduled": "Transaction scheduled",
+          "firmware_update": "Firmware update",
+          "power_on": "Powering on"
+        }
+      },
+      "error": {
+        "name": "Error",
+        "state": {
+          "no_error": "No error",
+          "cp_fault": "CP fault",
+          "emergency_stop": "Emergency stop pressed",
+          "under_voltage": "Under voltage",
+          "over_voltage": "Over voltage",
+          "over_temperature": "Over temperature",
+          "meter_fault": "Meter fault",
+          "leakage_fault": "Leakage fault",
+          "output_short": "Output short circuit",
+          "over_current": "Over current",
+          "vehicle_fault": "Vehicle fault",
+          "vehicle_timeout": "Vehicle communication timeout",
+          "relay_fault": "Relay fault",
+          "rcd_fault": "RCD fault",
+          "pe_fault": "PE fault",
+          "start_up_fault": "Start-up charging fault",
+          "other": "Unknown error code"
+        }
+      },
+      "power": {
+        "name": "Power"
+      },
+      "meter": {
+        "name": "Total energy"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_duration": {
+        "name": "Session duration"
+      },
+      "evse_max_current": {
+        "name": "Wallbox maximum current"
+      },
+      "evse_min_current": {
+        "name": "Wallbox minimum current"
+      },
+      "cable_max_current": {
+        "name": "Cable maximum current"
+      },
+      "power_l1": {
+        "name": "Power L1"
+      },
+      "current_l1": {
+        "name": "Current L1"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "power_l2": {
+        "name": "Power L2"
+      },
+      "current_l2": {
+        "name": "Current L2"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "power_l3": {
+        "name": "Power L3"
+      },
+      "current_l3": {
+        "name": "Current L3"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "The wallbox did not accept the change: {error}"
+    }
+  }
+}

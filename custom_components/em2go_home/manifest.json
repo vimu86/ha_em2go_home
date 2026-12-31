@@ -1,0 +1,12 @@
+{
+  "domain": "em2go_home",
+  "name": "EM2GO Home Wallbox",
+  "codeowners": ["@vimu86"],
+  "config_flow": true,
+  "documentation": "https://github.com/vimu86/ha_em2go_home",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/vimu86/ha_em2go_home/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

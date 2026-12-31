@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component==0.13.375
+# Versions that Home Assistant 2026.10.4 pins; newer ones break the test plugin.
+habluetooth==7.1.2
+bluetooth-auto-recovery==1.6.4
+ruff

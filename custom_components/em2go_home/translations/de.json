@@ -1,0 +1,186 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Zuerst im Menü der Wallbox Lastmanagement und Modbus TCP aktivieren.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "comm_timeout": "Kommunikations-Zeitüberschreitung"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der Wallbox. Am besten eine feste oder reservierte Adresse verwenden.",
+          "port": "Modbus-TCP-Port, normalerweise 502.",
+          "comm_timeout": "Wird in der Wallbox gespeichert. Nach dieser Zeit ohne Kommunikation wechselt sie auf den Fallback-Strom. Muss länger sein als das Abfrageintervall. Leer lassen, um den aktuellen Wert zu behalten."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der Wallbox. Am besten eine feste oder reservierte Adresse verwenden.",
+          "port": "Modbus-TCP-Port, normalerweise 502."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Wallbox konnte nicht gelesen werden. Adresse prüfen, ob Modbus TCP aktiviert ist und ob kein anderer Modbus-Client verbunden ist.",
+      "rejected": "Die Wallbox hat die Anfrage abgelehnt. Kommunikations-Zeitüberschreitung leer lassen, um ohne Änderung fortzufahren."
+    },
+    "abort": {
+      "already_configured": "Diese Wallbox ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Adresse wurde aktualisiert.",
+      "wrong_device": "Unter dieser Adresse antwortet eine andere Wallbox."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "phase_power_x10": "Leistung je Phase mit 10 multiplizieren"
+        },
+        "data_description": {
+          "scan_interval": "Sollte kürzer sein als die in der Wallbox eingestellte Kommunikations-Zeitüberschreitung.",
+          "phase_power_x10": "Ausschalten, wenn die Summe der drei Phasen das Zehnfache der Gesamtleistung ergibt."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cable": {
+        "name": "Kabel"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Laden starten"
+      },
+      "stop_charging": {
+        "name": "Laden beenden"
+      }
+    },
+    "number": {
+      "current_limit": {
+        "name": "Ladestrombegrenzung"
+      },
+      "fallback_current": {
+        "name": "Fallback-Strom"
+      },
+      "comm_timeout": {
+        "name": "Kommunikations-Zeitüberschreitung"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Lademodus",
+        "state": {
+          "plug_and_charge": "Plug & charge",
+          "command": "Auf Befehl / RFID"
+        }
+      },
+      "phases": {
+        "name": "Ladephasen",
+        "state": {
+          "one_phase": "1-phasig",
+          "three_phases": "3-phasig"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "connected": "Verbunden",
+          "starting": "Startet",
+          "charging": "Lädt",
+          "start_failed": "Fehler beim Start",
+          "charging_end": "Laden beendet",
+          "system_fail": "Systemfehler",
+          "scheduled": "Transaktion geplant",
+          "firmware_update": "Firmware-Update",
+          "power_on": "Systemstart"
+        }
+      },
+      "error": {
+        "name": "Fehler",
+        "state": {
+          "no_error": "Kein Fehler",
+          "cp_fault": "CP-Fehler",
+          "emergency_stop": "Not-Aus aktiv",
+          "under_voltage": "Unterspannung",
+          "over_voltage": "Überspannung",
+          "over_temperature": "Übertemperatur",
+          "meter_fault": "Zählerfehler",
+          "leakage_fault": "Leckstromfehler",
+          "output_short": "Kurzschluss",
+          "over_current": "Überstrom",
+          "vehicle_fault": "Fahrzeugfehler",
+          "vehicle_timeout": "Zeitüberschreitung Fahrzeug",
+          "relay_fault": "Schützfehler",
+          "rcd_fault": "RCMU-Fehler",
+          "pe_fault": "PE-Fehler",
+          "start_up_fault": "Ladevorgangfehler",
+          "other": "Unbekannter Fehlercode"
+        }
+      },
+      "power": {
+        "name": "Leistung"
+      },
+      "meter": {
+        "name": "Gesamtenergie"
+      },
+      "session_energy": {
+        "name": "Ladeenergie"
+      },
+      "session_duration": {
+        "name": "Ladedauer"
+      },
+      "evse_max_current": {
+        "name": "Maximalstrom Wallbox"
+      },
+      "evse_min_current": {
+        "name": "Mindeststrom Wallbox"
+      },
+      "cable_max_current": {
+        "name": "Maximalstrom Kabel"
+      },
+      "power_l1": {
+        "name": "Leistung L1"
+      },
+      "current_l1": {
+        "name": "Strom L1"
+      },
+      "voltage_l1": {
+        "name": "Spannung L1"
+      },
+      "power_l2": {
+        "name": "Leistung L2"
+      },
+      "current_l2": {
+        "name": "Strom L2"
+      },
+      "voltage_l2": {
+        "name": "Spannung L2"
+      },
+      "power_l3": {
+        "name": "Leistung L3"
+      },
+      "current_l3": {
+        "name": "Strom L3"
+      },
+      "voltage_l3": {
+        "name": "Spannung L3"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Die Wallbox hat die Änderung nicht übernommen: {error}"
+    }
+  }
+}
