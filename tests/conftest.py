@@ -9,6 +9,9 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.em2go_home.const import DOMAIN
 
+# Second name of the simulated wallbox. It is not "localhost", because that may
+# resolve to IPv6, which the test plugin blocks.
+OTHER_HOST = "wallbox.test"
 SERIAL = "302304260001"  # the example from the register guide
 
 
@@ -96,8 +99,16 @@ def _enable(enable_custom_integrations: None) -> None:
 
 
 @pytest.fixture
-async def wallbox(socket_enabled: None) -> AsyncIterator[FakeWallbox]:
+async def wallbox(
+    socket_enabled: None, monkeypatch: pytest.MonkeyPatch
+) -> AsyncIterator[FakeWallbox]:
     """Run the simulated wallbox."""
+    connect = asyncio.open_connection
+
+    async def open_connection(host: str, port: int):
+        return await connect("127.0.0.1" if host == OTHER_HOST else host, port)
+
+    monkeypatch.setattr(asyncio, "open_connection", open_connection)
     box = FakeWallbox()
     await box.start()
     yield box

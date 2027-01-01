@@ -19,7 +19,7 @@ from custom_components.em2go_home.client import (
 from custom_components.em2go_home.const import DOMAIN
 from custom_components.em2go_home.diagnostics import async_get_config_entry_diagnostics
 
-from .conftest import SERIAL
+from .conftest import OTHER_HOST, SERIAL
 
 PREFIX = "em2go_home_"
 LIMIT = f"number.{PREFIX}charging_current_limit"
@@ -173,7 +173,7 @@ async def test_user_flow(hass, wallbox) -> None:
         DOMAIN, context={"source": "user"}
     )
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {"host": "localhost", "port": port}
+        result["flow_id"], {"host": OTHER_HOST, "port": port}
     )
     assert result["reason"] == "already_configured"
 
@@ -211,11 +211,11 @@ async def test_reconfigure(hass, wallbox, entry) -> None:
         wallbox.registers[38] = serial
         result = await entry.start_reconfigure_flow(hass)
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {"host": "localhost", "port": wallbox.port}
+            result["flow_id"], {"host": OTHER_HOST, "port": wallbox.port}
         )
         assert result["reason"] == reason
     await hass.async_block_till_done()
-    assert entry.data["host"] == "localhost"
+    assert entry.data["host"] == OTHER_HOST
 
 
 async def test_options(hass, wallbox, entry) -> None:

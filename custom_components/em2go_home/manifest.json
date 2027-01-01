@@ -1,8 +1,10 @@
 {
   "domain": "em2go_home",
   "name": "EM2GO Home Wallbox",
+  "categories": ["energy.ev_charging"],
   "codeowners": ["@vimu86"],
   "config_flow": true,
+  "connectivity": ["modbus"],
   "documentation": "https://github.com/vimu86/ha_em2go_home",
   "integration_type": "device",
   "iot_class": "local_polling",
